@@ -1,0 +1,11 @@
+<h1>Posts#index</h1>
+
+<ul>
+  <% @posts.each do |post| %>
+    <article>
+      <li><h1><%= post.title %></h1></li>
+      <li><b>Author: <%= post.user.username %></b></li>
+      <li><%= post.body %></li>
+    </article>
+  <% end %>
+</ul>

@@ -1,0 +1,12 @@
+<h1>Posts#new</h1>
+
+<% @post.errors.full_messages.each do |message| %>
+  <%= message %>
+<% end %>
+<%= form_with model: @post do |form| %>
+  <%= form.label :title, 'title:' %><br>
+  <%= form.text_field :title %><br>
+  <%= form.label :body, 'body:' %><br>
+  <%= form.text_field :body %><br>
+  <%= form.submit "Create" %>
+<% end %>
