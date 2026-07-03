@@ -1,11 +1,27 @@
 <h1>Posts#index</h1>
+<% if @current_user %>
+  <h2>Welcome back <%= @current_user.username %>!</h2>
+<% end %>
 
 <ul>
   <% @posts.each do |post| %>
     <article>
       <li><h1><%= post.title %></h1></li>
-      <li><b>Author: <%= post.user.username %></b></li>
+      <% if @current_user %>
+        <li><b>Author: <%= post.user.username %></b></li>
+      <% end %>
       <li><%= post.body %></li>
     </article>
   <% end %>
 </ul>
+
+<% if @current_user %>
+  <nav>
+    <%= button_to "Log out", destroy_user_session_path, method: :delete %>
+  </nav>
+<% else %>
+  <nav>
+    <%= button_to "Sign in", new_user_session_path%>
+    <%= link_to "Sign up", new_user_registration_path%>
+  </nav>
+<% end %>
